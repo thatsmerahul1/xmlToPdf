@@ -1,0 +1,32 @@
+XML/Text/TIFF to PDF Converter - Sample Text Document
+
+This is a sample text file for testing the Text to PDF conversion feature.
+
+Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
+
+Features Being Tested:
+- UTF-8 encoding support
+- Automatic word wrapping
+- Multi-page pagination
+- Professional typography
+- Unicode character support: é, ñ, ü, ß, ø, 你好, مرحبا
+
+Performance Metrics:
+- Page Count: Will be determined by content
+- Font Size: Configurable (default: 11pt)
+- Line Spacing: Configurable (default: 1.5)
+- Page Margins: Configurable (default: 72pt / 1 inch)
+
+This text file will be converted to a searchable PDF document with proper formatting and pagination.
+
+Technical Details:
+- Conversion Method: Apache PDFBox direct rendering
+- Font: Helvetica (built-in PDF font)
+- Page Size: A4 (210mm x 297mm)
+- Searchable: Yes (native text embedding)
+
+Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.
+
+Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum. Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo.
+
+This concludes the sample text document for PDF conversion testing.

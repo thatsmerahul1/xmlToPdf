@@ -1,0 +1,70 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: xml-to-pdf-converter
+  servlet:
+    multipart:
+      max-file-size: 50MB
+      max-request-size: 50MB
+      enabled: true
+
+pdf:
+  converter:
+    # Batch processing configuration
+    batch-size: 15  # Pages per batch
+    priority-pages: 1  # Generate first N pages immediately
+
+    # Output directories
+    output-directory: ./samples/output
+    temp-directory: ./samples/temp
+
+    # PDF Quality settings
+    pdf-a-compliance: true
+    pdf-a-version: "2b"  # Options: "1b", "2b", "3b"
+    compression-enabled: false
+    compression-quality: 0.85  # 0.0 to 1.0
+    searchable-text: true
+
+    # Performance settings
+    max-heap-size: 2048  # MB
+    concurrent-jobs: 5
+    timeout-seconds: 300
+
+    # XSL Transformation
+    xsl-stylesheet-path: classpath:xsl/CDA.xsl
+
+    # Fonts
+    unicode-font-enabled: true
+    unicode-font-path: classpath:fonts/NotoSans-Regular.ttf
+    embed-fonts: true
+
+    # Text to PDF settings
+    text:
+      font-size: 11
+      line-spacing: 1.5
+      page-margin: 72  # points (1 inch)
+      font-family: "Helvetica"
+      fallback-fonts:
+        - "Helvetica"
+        - "Courier"
+      auto-fallback-enabled: true  # Automatically fallback if Unicode chars fail
+
+    # TIFF to PDF settings
+    tiff:
+      image-quality: 0.9
+      scale-to-fit: true
+      preserve-aspect-ratio: true
+
+cli:
+  enabled: false  # Disable CLI mode in default profile (enable via application-cli.yml)
+
+logging:
+  level:
+    com.yourcompany.pdfconverter: DEBUG
+    org.apache.fop: WARN
+    org.apache.pdfbox: WARN
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} - %msg%n"
+    file: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"

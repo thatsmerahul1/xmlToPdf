@@ -1,0 +1,16 @@
+# CLI-only profile - disables web server for command-line operations
+spring:
+  main:
+    web-application-type: none  # Disable web server (Tomcat)
+    banner-mode: off  # Disable Spring Boot banner for cleaner CLI output
+
+cli:
+  enabled: true  # Enable CLI mode
+
+logging:
+  level:
+    com.yourcompany.pdfconverter: INFO
+    org.apache.fop: ERROR
+    org.apache.pdfbox: ERROR
+  pattern:
+    console: "%msg%n"  # Simple output for CLI

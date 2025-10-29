@@ -1,0 +1,151 @@
+Unicode Support Test Document - PDF Converter
+==============================================
+
+This document tests comprehensive Unicode character support across multiple scripts and symbol sets.
+
+1. LATIN SCRIPTS
+----------------
+English: The quick brown fox jumps over the lazy dog.
+French: Les naïfs ægithales hâtifs pondant à Noël où il gèle sont sûrs d'être déçus.
+German: Victor jagt zwölf Boxkämpfer quer über den großen Sylter Deich.
+Spanish: El veloz murciélago hindú comía feliz cardillo y kiwi. La cigüeña tocaba el saxofón detrás del palenque de paja.
+Portuguese: À noite, vovô Kowalsky vê o ímã cair no pé do pingüim queixoso e vovó põe açúcar no chá de tâmaras do jabuti feliz.
+
+2. CYRILLIC SCRIPT
+------------------
+Russian: В чащах юга жил бы цитрус? Да, но фальшивый экземпляр!
+Ukrainian: Жебракують філософи при ґанку церкви в Гадячі, ще й шатро їхнє п'яне знаємо.
+Bulgarian: Щурчо дърпа яйца в къща на баба Рая.
+
+3. GREEK SCRIPT
+---------------
+Greek: Ξεσκεπάζω την ψυχοφθόρα βδελυγμία.
+Ancient Greek: Ἐν ἀρχῇ ἦν ὁ λόγος, καὶ ὁ λόγος ἦν πρὸς τὸν θεόν
+
+4. CJK CHARACTERS (East Asian)
+-------------------------------
+Chinese (Simplified): 汉字是世界上最美丽的文字之一。学习汉字可以让你了解中国文化。
+Chinese (Traditional): 漢字是世界上最美麗的文字之一。學習漢字可以讓你了解中國文化。
+Japanese (Hiragana): ひらがなは日本語の音節文字です。
+Japanese (Katakana): カタカナは外来語を書くために使われます。
+Japanese (Kanji): 日本語には三つの文字体系があります：平仮名、片仮名、そして漢字。
+Korean (Hangul): 한글은 세종대왕이 만든 훌륭한 문자 체계입니다.
+
+5. ARABIC SCRIPT (Right-to-Left)
+---------------------------------
+Arabic: مرحبا بكم في عالم اليونيكود. النص العربي يكتب من اليمين إلى اليسار.
+Persian: زبان فارسی یکی از زیباترین زبان‌های جهان است.
+Urdu: اردو پاکستان کی قومی زبان ہے۔
+
+6. HEBREW SCRIPT (Right-to-Left)
+---------------------------------
+Hebrew: שלום! זה טקסט בעברית. עברית נכתבת מימין לשמאל.
+
+7. INDIC SCRIPTS
+----------------
+Hindi (Devanagari): हिन्दी भारत की राजभाषा है। यह विश्व की प्राचीनतम भाषाओं में से एक है।
+Sanskrit: संस्कृतम् भारतस्य प्राचीनतमा भाषा अस्ति।
+Bengali: বাংলা বিশ্বের সপ্তম সর্বাধিক কথ্য ভাষা।
+Tamil: தமிழ் உலகின் பழமையான மொழிகளில் ஒன்று.
+Telugu: తెలుగు భారతదేశంలో అత్యధికంగా మాట్లాడే భాషలలో ఒకటి.
+
+8. THAI SCRIPT
+--------------
+Thai: ภาษาไทยเป็นภาษาราชการของประเทศไทย มีผู้พูดประมาณ 60 ล้านคน
+
+9. MATHEMATICAL SYMBOLS
+-----------------------
+Basic: + - × ÷ = ≠ ≈ ≤ ≥ ± ∓
+Set Theory: ∈ ∉ ⊂ ⊃ ⊆ ⊇ ∪ ∩ ∅
+Greek Letters: α β γ δ ε ζ η θ ι κ λ μ ν ξ ο π ρ σ τ υ φ χ ψ ω
+Calculus: ∫ ∮ ∂ ∇ ∞
+Logic: ∀ ∃ ∧ ∨ ¬ ⇒ ⇔
+
+10. CURRENCY SYMBOLS
+--------------------
+Common: $ ¢ £ € ¥ ₹ ₽ ₩ ₪ ₫
+Bitcoin: ₿
+Others: ฿ ₦ ₨ ₱ ₡ ₵
+
+11. SPECIAL SYMBOLS
+-------------------
+Arrows: → ← ↑ ↓ ↔ ⇒ ⇐ ⇔ ⇄ ⤴ ⤵
+Shapes: ■ □ ▲ △ ● ○ ★ ☆ ◆ ◇ ♠ ♣ ♥ ♦
+Check/Cross: ✓ ✔ ✗ ✘
+Weather: ☀ ☁ ☂ ☃ ⛄ ⚡
+Zodiac: ♈ ♉ ♊ ♋ ♌ ♍ ♎ ♏ ♐ ♑ ♒ ♓
+
+12. EMOJI (Unicode 6.0+)
+------------------------
+Smileys: 😀 😃 😄 😁 😆 😅 😂 🤣 😊 😇
+Hearts: ❤ 🧡 💛 💚 💙 💜 🖤 🤍 🤎
+Animals: 🐶 🐱 🐭 🐹 🐰 🦊 🐻 🐼 🐨 🐯
+Food: 🍎 🍊 🍋 🍌 🍉 🍇 🍓 🍈 🍒 🍑
+Flags: 🇺🇸 🇬🇧 🇫🇷 🇩🇪 🇮🇹 🇪🇸 🇷🇺 🇨🇳 🇯🇵 🇰🇷 🇮🇳
+Objects: 📱 💻 ⌚ 📷 📞 ✉ 📝 🔑 🔒 💡
+
+13. DIACRITICAL MARKS
+----------------------
+Acute: á é í ó ú ý Á É Í Ó Ú Ý
+Grave: à è ì ò ù À È Ì Ò Ù
+Circumflex: â ê î ô û Â Ê Î Ô Û
+Umlaut: ä ë ï ö ü ÿ Ä Ë Ï Ö Ü Ÿ
+Tilde: ã ñ õ Ã Ñ Õ
+Ring: å Å
+Cedilla: ç Ç
+Stroke: ø Ø ł Ł đ Đ
+Caron: č š ž Č Š Ž
+
+14. PHONETIC SYMBOLS (IPA)
+--------------------------
+Vowels: i y ɨ ʉ ɯ u ɪ ʏ ʊ e ø ɘ ɵ ɤ o ə ɛ œ ɜ ɞ ʌ ɔ æ ɐ a ɶ ɑ ɒ
+Consonants: p b t d ʈ ɖ c ɟ k ɡ q ɢ ʔ m ɱ n ɳ ɲ ŋ ɴ ʙ r ʀ ⱱ ɾ ɽ ɸ β f v θ ð s z ʃ ʒ
+
+15. BOX DRAWING CHARACTERS
+--------------------------
+┌─────────┬─────────┐
+│ Header 1│ Header 2│
+├─────────┼─────────┤
+│ Cell 1  │ Cell 2  │
+│ Cell 3  │ Cell 4  │
+└─────────┴─────────┘
+
+16. SUPERSCRIPTS & SUBSCRIPTS
+------------------------------
+Superscripts: x² + y² = z²  E = mc²  10⁴ = 10,000
+Subscripts: H₂O  CO₂  C₆H₁₂O₆  X₁ + X₂ = X₃
+
+17. FRACTIONS & ROMAN NUMERALS
+-------------------------------
+Fractions: ½ ⅓ ⅔ ¼ ¾ ⅕ ⅖ ⅗ ⅘ ⅙ ⅚ ⅛ ⅜ ⅝ ⅞
+Roman: Ⅰ Ⅱ Ⅲ Ⅳ Ⅴ Ⅵ Ⅶ Ⅷ Ⅸ Ⅹ Ⅺ Ⅻ Ⅼ Ⅽ Ⅾ Ⅿ
+
+18. QUOTATION MARKS (Various Languages)
+----------------------------------------
+English: "Double quotes" and 'single quotes'
+French: « Guillemets français »
+German: „Deutsche Anführungszeichen"
+Japanese: 「日本語の引用符」
+Chinese: 「中文引號」or『中文書名號』
+
+==============================================================================
+TEST SUMMARY
+==============================================================================
+
+This document contains characters from:
+- 15+ different writing systems
+- 50+ languages
+- 200+ special symbols
+- Mathematical notation
+- Emoji and pictographs
+- Phonetic transcription symbols
+
+The purpose is to stress-test the PDF converter's Unicode font handling,
+character encoding support, and fallback mechanisms. A production-ready
+converter should handle all or most of these characters gracefully, either
+by rendering them with the appropriate font or by providing clear fallback
+behavior when characters are not available in the selected font.
+
+==============================================================================
+END OF UNICODE TEST DOCUMENT
+==============================================================================

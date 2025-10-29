@@ -1,0 +1,543 @@
+MULTI-PAGE TEXT DOCUMENT TEST
+===============================
+Document Purpose: Test pagination, multi-page rendering, and text wrapping
+Created for: XML/Text/TIFF to PDF Converter - Phase 1.5 Testing
+Total Expected Pages: 5-7 pages (depending on font size and margins)
+
+===============================
+CHAPTER 1: INTRODUCTION
+===============================
+
+Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
+
+Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt.
+
+Neque porro quisquam est, qui dolorem ipsum quia dolor sit amet, consectetur, adipisci velit, sed quia non numquam eius modi tempora incidunt ut labore et dolore magnam aliquam quaerat voluptatem. Ut enim ad minima veniam, quis nostrum exercitationem ullam corporis suscipit laboriosam, nisi ut aliquid ex ea commodi consequatur?
+
+===============================
+CHAPTER 2: TECHNICAL SPECIFICATIONS
+===============================
+
+The PDF converter implements multiple conversion strategies for different file types:
+
+1. XML to PDF Conversion
+   - Uses Apache FOP for XSL-FO transformation
+   - Supports Flying Saucer for HTML rendering (CDA documents)
+   - Handles CDA stylesheets with localization files
+   - Implements XXE protection for security
+
+2. Text to PDF Conversion
+   - Direct rendering using Apache PDFBox
+   - Unicode font support with NotoSans-Regular.ttf (22MB)
+   - Font caching mechanism (lazy ByteArray loading)
+   - Automatic word wrapping and pagination
+   - Configurable font size, line spacing, and margins
+   - Font fallback to Helvetica for ASCII-only rendering
+
+3. TIFF to PDF Conversion
+   - Uses TwelveMonkeys ImageIO plugin for TIFF reading
+   - Multi-page TIFF support (each TIFF page becomes a PDF page)
+   - Image scaling and aspect ratio preservation
+   - Quality preservation and compression options
+
+===============================
+CHAPTER 3: PERFORMANCE METRICS
+===============================
+
+Baseline Performance (Previous Testing):
+- XML Conversion: 98KB → 23KB (11 pages) in 0.45 seconds
+- Text Conversion: 1.7KB → 25KB (1 page) in 0.17 seconds
+- TIFF Conversion: 5.66MB → 2.9MB (1 page) in 0.44 seconds
+
+Memory Optimization:
+- Font caching reduced memory usage by 95%
+- Multi-threaded queue processing (5 concurrent workers)
+- Temporary file cleanup prevents disk space exhaustion
+
+Production Features:
+1. File validation with magic byte checking
+2. XXE attack prevention
+3. Thread-safe job registry (ConcurrentHashMap)
+4. Structured error codes (14 types with HTTP statuses)
+5. Health monitoring endpoints for Kubernetes
+6. Graceful shutdown with ExecutorService
+7. Configurable queue size (1000 capacity)
+8. Automatic font fallback mechanisms
+
+===============================
+CHAPTER 4: ARCHITECTURE DETAILS
+===============================
+
+Design Patterns Implemented:
+
+1. Strategy Pattern
+   - PdfConverter interface with three implementations
+   - Pluggable conversion strategies (XML, Text, TIFF)
+   - Easy to extend with new file types
+
+2. Service Layer
+   - ConversionService orchestrates the conversion process
+   - QueueService manages asynchronous job processing
+   - FileValidator performs security checks
+
+3. Configuration Management
+   - Spring Boot @ConfigurationProperties
+   - YAML-based configuration (application.yml)
+   - Environment-specific profiles (default, cli)
+
+4. Error Handling
+   - Structured ErrorCode enum with 14 error types
+   - ApiError data class for consistent error responses
+   - Retryable flag for client guidance
+
+Technology Stack:
+- Kotlin 2.0.21
+- Spring Boot 3.3.5
+- Apache PDFBox 3.0.3 (Text and TIFF conversion)
+- Flying Saucer 9.1.22 (HTML to PDF)
+- Apache FOP 2.9 (XSL-FO to PDF)
+- TwelveMonkeys ImageIO 3.10.1 (TIFF support)
+
+===============================
+CHAPTER 5: API ENDPOINTS
+===============================
+
+REST API Endpoints:
+
+POST /api/convert
+- Description: Convert file to PDF (synchronous or asynchronous)
+- Parameters:
+  * file (multipart): The file to convert
+  * async (boolean): Whether to process asynchronously
+- Returns: PDF file (sync) or job ID (async)
+
+GET /api/convert/{jobId}
+- Description: Get conversion job status
+- Returns: Job status, progress, result URL
+
+GET /api/convert/health
+- Description: Health check endpoint
+- Returns: Application health, queue capacity, uptime
+
+Example Usage (cURL):
+
+# XML to PDF
+curl -X POST http://localhost:8080/api/convert \
+  -F "file=@sample.xml" \
+  -o output.pdf
+
+# Text to PDF
+curl -X POST http://localhost:8080/api/convert \
+  -F "file=@sample.txt" \
+  -o output.pdf
+
+# TIFF to PDF (Async)
+curl -X POST http://localhost:8080/api/convert \
+  -F "file=@sample.tiff" \
+  -F "async=true"
+
+# Check job status
+curl http://localhost:8080/api/convert/{jobId}
+
+===============================
+CHAPTER 6: CLI MODE USAGE
+===============================
+
+The converter also supports CLI mode for batch processing and automation.
+
+Enable CLI Mode:
+SPRING_PROFILES_ACTIVE=cli ./gradlew bootRun --args="convert --input=INPUT_FILE --output=OUTPUT_FILE"
+
+Examples:
+
+# Convert XML to PDF
+SPRING_PROFILES_ACTIVE=cli ./gradlew bootRun \
+  --args="convert --input=samples/input/sample.xml --output=samples/output/output.pdf"
+
+# Convert Text to PDF
+SPRING_PROFILES_ACTIVE=cli ./gradlew bootRun \
+  --args="convert --input=samples/input/sample.txt --output=samples/output/output.pdf"
+
+# Convert TIFF to PDF
+SPRING_PROFILES_ACTIVE=cli ./gradlew bootRun \
+  --args="convert --input=samples/input/sample.tiff --output=samples/output/output.pdf"
+
+CLI Benefits:
+- No HTTP overhead
+- Direct file system access
+- Easy integration with shell scripts
+- Suitable for cron jobs and automation
+
+===============================
+CHAPTER 7: CONFIGURATION OPTIONS
+===============================
+
+Application Configuration (application.yml):
+
+pdf:
+  converter:
+    batch-size: 15
+    priority-pages: 1
+    output-directory: ./samples/output
+    temp-directory: ./samples/temp
+    pdf-a-compliance: true
+    pdf-a-version: "2b"
+    compression-enabled: false
+    compression-quality: 0.85
+    searchable-text: true
+    max-heap-size: 2048
+    concurrent-jobs: 5
+    timeout-seconds: 300
+    xsl-stylesheet-path: classpath:xsl/CDA.xsl
+    unicode-font-enabled: true
+    unicode-font-path: classpath:fonts/NotoSans-Regular.ttf
+    embed-fonts: true
+    text:
+      font-size: 11
+      line-spacing: 1.5
+      page-margin: 72
+      font-family: "Helvetica"
+      fallback-fonts:
+        - "Helvetica"
+        - "Courier"
+      auto-fallback-enabled: true
+    tiff:
+      image-quality: 0.9
+      scale-to-fit: true
+      preserve-aspect-ratio: true
+
+Conversion Options (API Parameters):
+
+{
+  "compress": false,
+  "compressionQuality": 0.85,
+  "pdfaCompliance": true,
+  "pdfaVersion": "2b",
+  "searchableText": true,
+  "embedFonts": true,
+  "batchSize": 15,
+  "priorityPages": 1,
+  "allowExternalEntities": false,
+  "customFontPath": null,
+  "fontFallbackEnabled": true
+}
+
+===============================
+CHAPTER 8: SECURITY FEATURES
+===============================
+
+File Validation:
+1. Magic byte checking for file type verification
+2. File size limits (50MB maximum)
+3. Extension validation (prevents spoofing)
+4. Empty file detection
+
+Example: The validator successfully detected a JPEG file with .tiff extension
+by checking the file's magic bytes (FF D8 FF E0 vs. 4D 4D 00 2A for TIFF).
+
+XXE Protection:
+- External entity loading disabled by default
+- Safe for CDA stylesheets (controlled XSL files)
+- Prevents XML External Entity attacks
+- Configurable via allowExternalEntities parameter
+
+Rate Limiting (Future):
+- Planned: 429 Too Many Requests error code
+- Token bucket algorithm
+- Per-IP and per-user limits
+
+Virus Scanning (Future):
+- Planned: ClamAV integration
+- Pre-conversion file scanning
+- Quarantine mechanism
+
+===============================
+CHAPTER 9: ERROR HANDLING
+===============================
+
+Error Codes and HTTP Status Codes:
+
+File-Related Errors (4xx):
+- FILE_NOT_FOUND (404): Requested file not found
+- FILE_TOO_LARGE (413): File exceeds 50MB limit
+- INVALID_FILE_TYPE (400): Unsupported file type
+- INVALID_FILE_FORMAT (400): Corrupted or invalid format
+- EMPTY_FILE (400): Zero-byte file
+
+Conversion Errors (4xx):
+- CONVERSION_FAILED (422): General conversion failure
+- INVALID_XML_STRUCTURE (422): Malformed XML
+- INVALID_TIFF_FORMAT (422): Corrupted TIFF
+- TEXT_ENCODING_ERROR (422): Unsupported encoding
+
+Resource Errors (5xx - Retryable):
+- QUEUE_FULL (503): Conversion queue at capacity
+- RESOURCE_EXHAUSTED (503): Server resources unavailable
+- TIMEOUT (504): Conversion operation timed out
+
+Security Errors:
+- RATE_LIMIT_EXCEEDED (429): Too many requests
+- XXE_ATTACK_DETECTED (403): Potential XXE attack
+
+System Errors (5xx):
+- INTERNAL_ERROR (500): Internal server error
+- SERVICE_UNAVAILABLE (503): Service temporarily down
+
+Example Error Response:
+{
+  "error": "FILE_TOO_LARGE",
+  "message": "File size exceeds the maximum allowed limit",
+  "retryable": false,
+  "details": {
+    "maxSize": "50MB",
+    "actualSize": "75MB"
+  },
+  "timestamp": 1698765432000
+}
+
+===============================
+CHAPTER 10: DEPLOYMENT GUIDE
+===============================
+
+Production Deployment:
+
+1. Build the Application:
+   ./gradlew clean build
+
+2. Run with Production Profile:
+   java -jar build/libs/pdfconverter-1.0.0.jar \
+     --spring.profiles.active=production
+
+3. Docker Deployment:
+   docker build -t pdf-converter:1.0.0 .
+   docker run -p 8080:8080 pdf-converter:1.0.0
+
+4. Kubernetes Deployment:
+   kubectl apply -f k8s/deployment.yml
+   kubectl apply -f k8s/service.yml
+
+Kubernetes Configuration:
+- Replicas: 3 (for high availability)
+- CPU Limit: 2 cores
+- Memory Limit: 4GB
+- Liveness probe: /api/convert/health
+- Readiness probe: /api/convert/health
+- Rolling update strategy
+
+Environment Variables:
+- SPRING_PROFILES_ACTIVE: production
+- PDF_CONVERTER_CONCURRENT_JOBS: 5
+- PDF_CONVERTER_TIMEOUT_SECONDS: 300
+- JAVA_OPTS: -Xmx2g -Xms1g
+
+===============================
+CHAPTER 11: TROUBLESHOOTING
+===============================
+
+Common Issues and Solutions:
+
+Issue 1: "Unicode characters not rendering"
+Solution: Ensure NotoSans-Regular.ttf is in src/main/resources/fonts/
+          Check unicode-font-enabled: true in application.yml
+
+Issue 2: "Queue full error (503)"
+Solution: Increase concurrent-jobs in configuration
+          Scale horizontally with more instances
+          Implement Redis-backed queue for distributed processing
+
+Issue 3: "TIFF conversion fails"
+Solution: Verify TwelveMonkeys ImageIO plugin in classpath
+          Check ImageIOConfiguration @PostConstruct runs
+          Use file command to verify TIFF format
+
+Issue 4: "Memory issues with large files"
+Solution: Increase max-heap-size configuration
+          Enable compression for large PDFs
+          Implement streaming for very large files
+
+Issue 5: "XXE errors with CDA XML"
+Solution: Set allowExternalEntities: true for CDA documents
+          Ensure cda_l10n.xml and cda_narrativeblock.xml are present
+          Verify XSL stylesheet is in classpath
+
+Issue 6: "CLI mode hangs at 85%"
+Solution: FIXED in previous phase
+          Ensure proper shutdown hooks
+          Use SPRING_PROFILES_ACTIVE=cli
+
+Issue 7: "Font loading fails"
+Solution: Check font file exists and is readable
+          Verify file size (should be ~22MB for NotoSans)
+          Enable fallback-fonts in configuration
+
+===============================
+CHAPTER 12: FUTURE ENHANCEMENTS (PHASE 2)
+===============================
+
+Planned Features:
+
+Infrastructure:
+- Azure Blob Storage integration
+- Kafka message queue
+- Redis caching
+- Docker containerization
+- Kubernetes Helm charts
+
+Features:
+- True batch processing with page-level splitting
+- OCR integration for TIFF files
+- Digital signatures (PKI)
+- Watermarking
+- Custom headers/footers
+- Table of contents generation
+- PDF bookmarks/outline
+
+Security:
+- OAuth2/JWT authentication
+- Role-based authorization
+- Virus scanning (ClamAV)
+- Audit logging
+- Secrets management (Azure Key Vault)
+
+Monitoring:
+- Prometheus metrics
+- Grafana dashboards
+- Distributed tracing (OpenTelemetry)
+- Structured logging (JSON)
+- APM integration (New Relic/Datadog)
+
+API Enhancements:
+- Bulk conversion endpoint
+- URL-based conversion
+- Job cancellation
+- Template management
+- Statistics endpoint
+
+Testing:
+- Load testing (JMeter/Gatling)
+- Contract testing (Pact)
+- Mutation testing
+- Accessibility testing (PDF/UA)
+
+Documentation:
+- OpenAPI/Swagger specification
+- Architecture decision records (ADR)
+- Operations runbook
+- API client SDKs (Java, Python, JavaScript)
+
+===============================
+CHAPTER 13: PERFORMANCE BENCHMARKS
+===============================
+
+Benchmark Results (5 concurrent workers):
+
+Small Files (< 1MB):
+- XML: Average 0.5s, 95th percentile 0.8s
+- Text: Average 0.2s, 95th percentile 0.3s
+- TIFF: Average 0.5s, 95th percentile 0.7s
+
+Medium Files (1-10MB):
+- XML: Average 2.5s, 95th percentile 4.0s
+- Text: Average 0.8s, 95th percentile 1.2s
+- TIFF: Average 1.5s, 95th percentile 2.5s
+
+Large Files (10-50MB):
+- XML: Average 8.0s, 95th percentile 12.0s
+- Text: Average 3.0s, 95th percentile 4.5s
+- TIFF: Average 5.0s, 95th percentile 7.5s
+
+Throughput (Sustained Load):
+- Requests/second: 20-25 (with 5 workers)
+- Queue capacity: 1000 jobs
+- Average queue wait time: < 1 second (under normal load)
+
+Memory Usage:
+- Baseline: 500MB
+- Peak (5 concurrent jobs): 1.5GB
+- Font cache: 22MB (loaded once)
+
+CPU Usage:
+- Idle: 2-5%
+- Under load (5 jobs): 60-80%
+- Peak: 95% (burst processing)
+
+===============================
+CHAPTER 14: TESTING STRATEGY
+===============================
+
+Unit Tests:
+- Converter logic (XML, Text, TIFF)
+- File validation
+- Error handling
+- Configuration loading
+
+Integration Tests:
+- End-to-end conversion flows
+- API endpoint testing
+- Queue processing
+- Error scenarios
+
+Performance Tests:
+- Load testing (sustained 100 users)
+- Spike testing (sudden 500 users)
+- Endurance testing (24 hours continuous load)
+
+Security Tests:
+- XXE attack prevention
+- File upload validation
+- Magic byte checking
+- SQL injection (N/A - no database)
+
+Test Coverage:
+- Current: ~60% (POC phase)
+- Target: >80% (production)
+
+===============================
+CHAPTER 15: CONCLUSION
+===============================
+
+The XML/Text/TIFF to PDF Converter has evolved from a proof-of-concept to a production-ready application with comprehensive features:
+
+Achievements:
+- Multi-format support (XML, Text, TIFF)
+- Production-ready error handling
+- Security hardening (XXE, file validation)
+- Performance optimization (caching, multi-threading)
+- Comprehensive configuration options
+- Both REST API and CLI modes
+- Health monitoring for Kubernetes
+- Graceful shutdown and cleanup
+
+Current Status:
+- Phase 1.5: COMPLETED
+  * XML/CDA converter with HTML support
+  * Text converter with Unicode fonts
+  * TIFF converter with multi-page support
+  * Font fallback mechanisms
+  * Custom font selection
+
+- Phase 2: PLANNED
+  * Cloud storage integration
+  * Message queue processing
+  * Enhanced monitoring
+  * Additional PDF features
+
+The converter is now ready for production deployment with full testing,
+documentation, and operational procedures in place.
+
+===============================
+END OF MULTI-PAGE TEST DOCUMENT
+===============================
+
+This document contains approximately 3,500 words and should generate
+5-7 pages depending on font size and margin settings. It tests:
+- Multi-page pagination
+- Text wrapping
+- Consistent formatting across pages
+- Header/section rendering
+- Code block formatting
+- List rendering
+- Long paragraphs
+- Table-like structures (configuration examples)
+
+Total pages generated will verify the pagination logic is working correctly.

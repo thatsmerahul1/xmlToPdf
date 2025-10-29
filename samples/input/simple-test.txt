@@ -1,0 +1,48 @@
+PDF Converter Test Document
+
+This is a simple test file to verify the CLI conversion workflow.
+
+About This Test:
+This document contains only ASCII characters to ensure compatibility
+with the default Helvetica font used by PDFBox. This allows us to test
+the basic conversion pipeline without encountering Unicode font issues.
+
+Conversion Details:
+- Input Format: Plain Text (UTF-8)
+- Output Format: PDF
+- Converter: TextToPdfConverter using Apache PDFBox
+- Font: Helvetica (built-in PDF font)
+- Page Size: A4 (210mm x 297mm)
+
+Expected Behavior:
+The CLI should process this file and generate a PDF with proper:
+1. Text rendering and formatting
+2. Automatic word wrapping
+3. Page margins and layout
+4. Searchable text content
+
+This test validates that the CLI mode works correctly after fixing
+the initial issue where the application hung at 85% during startup.
+
+Sample Content:
+Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod
+tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim
+veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex
+ea commodo consequat.
+
+Duis aute irure dolor in reprehenderit in voluptate velit esse cillum
+dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non
+proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
+
+Additional Paragraphs for Testing:
+Sed ut perspiciatis unde omnis iste natus error sit voluptatem
+accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae
+ab illo inventore veritatis et quasi architecto beatae vitae dicta
+sunt explicabo.
+
+Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut
+fugit, sed quia consequuntur magni dolores eos qui ratione voluptatem
+sequi nesciunt. Neque porro quisquam est, qui dolorem ipsum quia dolor
+sit amet, consectetur, adipisci velit.
+
+End of Test Document
